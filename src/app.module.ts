@@ -15,11 +15,11 @@ import { Post } from './post/post.entity';
     }),
     TypeOrmModule.forRoot({
       type: "postgres",
-      host: process.env.DB_HOST,
-      port: Number(process.env.PORT),
-      username: process.env.DB_USERNAME,
-      password: process.env.DB_PASSWORD,
-      database: process.env.DB_NAME,
+      host: process.env.DB_HOST || "localhost",
+      port: Number(process.env.PORT) || 5433,
+      username: process.env.DB_USERNAME || "saaifa",
+      password: process.env.DB_PASSWORD || "forum",
+      database: process.env.DB_NAME || "forum",
       entities: [
         User, Category, Topic, Post
       ],
